@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Family Law Consultant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Lora', serif;
+      min-height: 100vh;
+      background: linear-gradient(155deg, #2E1A0A 0%, #1C0F05 100%);
+      background-image:
+        radial-gradient(ellipse at 18% 14%, rgba(200,131,42,0.18) 0%, transparent 52%),
+        radial-gradient(ellipse at 82% 86%, rgba(176,92,56,0.14) 0%, transparent 52%);
+      padding: 2rem 1rem 5rem;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes glow {
+      0%,100% { opacity: .55; }
+      50%      { opacity: .9; }
+    }
+    select option { background: #F5EDD6; color: #2E1A0A; }
+    input::placeholder { color: rgba(154,114,48,0.44); }
+
+    .wrap { max-width: 820px; margin: 0 auto; }
+
+    /* Header */
+    .header { text-align: center; padding: 1rem 0 1.2rem; }
+    .header .sparkles { font-size: 11px; letter-spacing: .55em; color: #D4A843; display: block; margin-bottom: 6px; animation: glow 3s ease-in-out infinite; }
+    .header h1 { font-family: 'Cinzel Decorative', serif; font-size: clamp(1.1rem,4vw,1.8rem); color: #F0D080; margin: 0 0 6px; line-height: 1.35; text-shadow: 0 2px 18px rgba(200,131,42,0.5); }
+    .header p  { font-style: italic; color: #E8D9B8; font-size: 13px; opacity: .72; }
+    .divider { height: 1px; background: linear-gradient(to right,transparent,#D4A843,#C8832A,#D4A843,transparent); margin: 1rem 0 .5rem; position: relative; }
+    .divider span { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: #1C0F05; padding: 0 8px; color: #D4A843; font-size: 10px; }
+
+    /* Disclaimer */
+    .disclaimer { background: rgba(200,131,42,.09); border: 1px solid rgba(200,131,42,.28); border-left: 3px solid #C8832A; border-radius: 0 6px 6px 0; padding: 9px 14px; font-size: 12px; font-style: italic; color: #E8D9B8; margin-bottom: 1.2rem; line-height: 1.7; }
+    .disclaimer strong { font-style: normal; color: #F0D080; }
+
+    /* Card */
+    .card { background: linear-gradient(158deg,#FBF5E6 0%,#F5EDD6 55%,#EDE0C4 100%); border: 1px solid rgba(212,168,67,.35); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.1rem; box-shadow: 0 4px 28px rgba(90,50,10,.13), inset 0 1px 0 rgba(255,255,255,.65); position: relative; animation: fadeUp .5s ease both; }
+    .inset-border { position: absolute; inset: 7px; border: 1px solid rgba(212,168,67,.13); border-radius: 6px; pointer-events: none; }
+
+    /* Section label */
+    .sec-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #9A7230; display: flex; align-items: center; gap: 10px; margin: 0 0 1rem; }
+    .sec-label-line { flex: 1; height: 1px; }
+    .sec-label-line-l { background: linear-gradient(to right, transparent, rgba(212,168,67,.27)); }
+    .sec-label-line-r { background: linear-gradient(to left,  transparent, rgba(212,168,67,.27)); }
+
+    /* Section title */
+    .section-title { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #7A5C1E; padding-bottom: 6px; border-bottom: 1px solid rgba(212,168,67,.22); margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
+
+    /* Form inputs */
+    .form-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
+    @media (max-width: 500px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #7A5C1E; margin-bottom: 5px; display: block; }
+    .inp { width: 100%; padding: 9px 12px; border: 1px solid rgba(212,168,67,.4); border-bottom: 2px solid #C8832A; border-radius: 4px 4px 0 0; background: rgba(255,255,255,.55); font-family: 'Lora', serif; font-size: 14px; color: #2E1A0A; outline: none; appearance: none; -webkit-appearance: none; }
+
+    /* Modules */
+    .modules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px,1fr)); gap: 8px; }
+    .mod-btn { display: flex; align-items: center; gap: 9px; padding: 9px 11px; border: 1px solid rgba(212,168,67,.28); border-radius: 6px; background: rgba(255,255,255,.22); cursor: pointer; font-size: 13px; color: #7A5C1E; transition: all .18s; user-select: none; font-family: 'Lora', serif; }
+    .mod-btn.on { border-color: #C8832A; background: rgba(200,131,42,.13); color: #5C3B1A; }
+    .mod-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid rgba(200,131,42,.5); background: transparent; transition: all .18s; }
+    .mod-btn.on .mod-dot { border: none; background: #C8832A; }
+
+    /* Submit button */
+    .btn-submit { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; background: linear-gradient(135deg,#C8832A,#8B5A1A 50%,#C8832A); background-size: 200% 100%; color: #FBF5E6; border: none; padding: 11px 3rem; border-radius: 5px; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.2); }
+    .btn-submit:hover { opacity: .9; }
+
+    /* Chip */
+    .chip { display: inline-block; font-size: 11px; border-radius: 4px; padding: 2px 8px; font-family: 'Cinzel', serif; letter-spacing: .04em; margin-right: 5px; margin-bottom: 4px; }
+
+    /* Note box */
+    .note-box { border-radius: 0 6px 6px 0; padding: 9px 13px; margin-bottom: 12px; font-size: 12px; color: #3D2510; line-height: 1.75; }
+    .note-box-label { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: .1em; display: block; margin-bottom: 3px; font-weight: 700; }
+
+    /* Rows */
+    .ground-row, .maint-row, .valid-row { padding: 10px 12px; margin-bottom: 7px; background: rgba(255,255,255,.45); border: 1px solid rgba(212,168,67,.22); border-radius: 6px; font-size: 13px; line-height: 1.7; }
+    .maint-row  { border-left: 3px solid #C8832A; border-radius: 0 6px 6px 0; }
+    .valid-row  { border-left: 3px solid #7ABC6A; border-radius: 0 6px 6px 0; }
+    .row-title  { font-weight: 500; color: #2E1A0A; }
+    .row-detail { color: #5C3B1A; font-size: 12px; margin-bottom: 3px; }
+    .row-source { font-size: 11px; color: #9A7230; font-family: 'Cinzel', serif; letter-spacing: .04em; }
+
+    /* Result header chips */
+    .result-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 1.2rem; flex-wrap: wrap; }
+    .badge { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; background: rgba(200,131,42,.15); border: 1px solid rgba(200,131,42,.35); border-radius: 4px; padding: 4px 10px; color: #7A5C1E; }
+    .result-name { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 600; color: #2E1A0A; }
+    .result-sub  { margin-left: auto; font-size: 12px; color: #9A7230; font-style: italic; }
+
+    .ornament { text-align: center; color: #C8832A; font-size: 12px; letter-spacing: .5em; opacity: .55; margin-bottom: 1.2rem; }
+
+    /* Option card */
+    .option-card { padding: 12px 14px; margin-bottom: 12px; background: rgba(255,255,255,.4); border-radius: 7px; font-size: 13px; line-height: 1.75; }
+    .option-card ol { padding-left: 1.2rem; margin: 0 0 8px; }
+    .option-card li { margin-bottom: 4px; color: #3D2510; }
+
+    /* Sub-label */
+    .sub-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #7A5C1E; margin-bottom: 8px; }
+    .track-title { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #7A5C1E; margin-bottom: 7px; }
+
+    /* Applicable law box */
+    .law-box { background: rgba(200,131,42,.09); border: 1px solid rgba(200,131,42,.28); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+    .law-name { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 600; color: #5C3B1A; margin-bottom: 6px; }
+    .law-note { font-size: 13px; color: #3D2510; line-height: 1.75; margin: 0 0 10px; }
+    .key-prov-label { font-size: 10px; font-family: 'Cinzel', serif; letter-spacing: .1em; color: #9A7230; margin-bottom: 5px; text-transform: uppercase; }
+
+    /* Footer disclaimer */
+    .footer-disc { background: rgba(200,131,42,.07); border: 1px solid rgba(200,131,42,.2); border-radius: 8px; padding: 12px 16px; font-size: 12px; font-style: italic; color: #E8D9B8; line-height: 1.7; margin-bottom: 1.5rem; }
+    .footer-disc strong { font-style: normal; color: #F0D080; }
+
+    /* Reset button */
+    .btn-reset { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; background: none; border: 1px solid rgba(200,131,42,.45); border-radius: 5px; padding: 9px 2rem; cursor: pointer; color: #D4A843; }
+    .btn-reset:hover { background: rgba(200,131,42,.08); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="sparkles">✦ &nbsp; ✦ &nbsp; ✦</span>
+    <h1>Indian Family Law<br>Consultant</h1>
+    <p>A guided compendium of personal law</p>
+    <div class="divider"><span>✦</span></div>
+  </div>
+
+  <!-- Disclaimer -->
+  <div class="disclaimer">
+    ⚖ <strong>Disclaimer:</strong> General legal information only — not a substitute for professional legal advice. Always consult a qualified advocate for your specific circumstances.
+  </div>
+
+  <!-- FORM -->
+  <div id="form-section" class="card">
+    <div class="inset-border"></div>
+    <div class="sec-label">
+      <span class="sec-label-line sec-label-line-l"></span>
+      Your Particulars
+      <span class="sec-label-line sec-label-line-r"></span>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input class="inp" id="f-name" type="text" placeholder="Full name" />
+      </div>
+      <div class="form-group">
+        <label>Gender</label>
+        <select class="inp" id="f-gender">
+          <option value="">— Select —</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Religion</label>
+        <select class="inp" id="f-religion">
+          <option value="">— Select —</option>
+          <option value="hindu">Hindu (incl. Sikh, Jain, Buddhist)</option>
+          <option value="muslim">Muslim</option>
+          <option value="christian">Christian</option>
+          <option value="parsi">Parsi Zoroastrian</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Partner's Religion</label>
+        <select class="inp" id="f-partner-religion">
+          <option value="">— Select —</option>
+          <option value="hindu">Hindu (incl. Sikh, Jain, Buddhist)</option>
+          <option value="muslim">Muslim</option>
+          <option value="christian">Christian</option>
+          <option value="parsi">Parsi Zoroastrian</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Marital Status</label>
+        <select class="inp" id="f-status">
+          <option value="">— Select —</option>
+          <option value="married">Married</option>
+          <option value="unmarried">Unmarried</option>
+        </select>
+      </div>
+      <div class="form-group" id="marriage-law-group" style="display:none;">
+        <label>Marriage Solemnized Under</label>
+        <select class="inp" id="f-marriage-law">
+          <option value="">— Select if known —</option>
+          <option value="HMA 1955">Hindu Marriage Act, 1955</option>
+          <option value="SMA 1954">Special Marriage Act, 1954</option>
+          <option value="IDA 1869">Indian Divorce Act / Christian Marriage Act</option>
+          <option value="PMDA 1936">Parsi Marriage and Divorce Act, 1936</option>
+          <option value="Muslim Personal Law">Muslim Personal Law (Shariat)</option>
+          <option value="unknown">Unknown / Not Registered</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top:1.4rem;">
+      <div class="sec-label">
+        <span class="sec-label-line sec-label-line-l"></span>
+        Matters to Explore
+        <span class="sec-label-line sec-label-line-r"></span>
+      </div>
+      <div class="modules-grid" id="modules-grid">
+        <div class="mod-btn on" data-key="validity"><span class="mod-dot"></span>Marriage Validity</div>
+        <div class="mod-btn on" data-key="divorce"><span class="mod-dot"></span>Divorce Grounds</div>
+        <div class="mod-btn on" data-key="maintenance"><span class="mod-dot"></span>Maintenance Rights</div>
+        <div class="mod-btn" data-key="options"><span class="mod-dot"></span>Marriage Options</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:1.5rem;">
+      <button class="btn-submit" id="btn-submit">✦ &nbsp;Consult the Compendium&nbsp; ✦</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results-section" class="hidden"></div>
+
+</div>
+
+<script>
+// ─────────────────────────────────────────
+//  LEGAL KNOWLEDGE BASE
+// ─────────────────────────────────────────
+const LEGAL_DB = {
+  getApplicableLaw(religion, partnerReligion, marriageLaw) {
+    if (religion !== partnerReligion) {
+      return {
+        name: "Special Marriage Act, 1954",
+        note: "Since the parties belong to different religions, the Special Marriage Act, 1954 is the primary applicable framework. This Act is religion-neutral and governs interfaith marriages in India.",
+        sections: ["SMA 1954, S.4 — Conditions for marriage","SMA 1954, S.27 — Divorce grounds","SMA 1954, S.36–37 — Maintenance","CrPC S.125 — Secular maintenance overlay"],
+        interfaith: true,
+      };
+    }
+    if (marriageLaw && marriageLaw !== "unknown") {
+      const map = {
+        "HMA 1955":          { name:"Hindu Marriage Act, 1955", note:"Applicable as selected by the parties.", sections:[] },
+        "SMA 1954":          { name:"Special Marriage Act, 1954", note:"Applicable as selected by the parties.", sections:[] },
+        "IDA 1869":          { name:"Indian Divorce Act, 1869", note:"Applicable as selected by the parties.", sections:[] },
+        "PMDA 1936":         { name:"Parsi Marriage and Divorce Act, 1936", note:"Applicable as selected by the parties.", sections:[] },
+        "Muslim Personal Law":{ name:"Muslim Personal Law (Shariat) Application Act, 1937", note:"Applicable as selected by the parties.", sections:[] },
+      };
+      if (map[marriageLaw]) return { ...map[marriageLaw], interfaith:false };
+    }
+    const byReligion = {
+      hindu: {
+        name:"Hindu Marriage Act, 1955 + Hindu Adoptions and Maintenance Act, 1956",
+        note:"As both parties are Hindu (including Sikhs, Jains, and Buddhists under S.2), the Hindu Marriage Act, 1955 is the primary governing statute, supplemented by HAMA 1956 for maintenance of wife, children, and dependants.",
+        sections:["HMA 1955, S.5 — Conditions for valid marriage","HMA 1955, S.13 — Divorce grounds","HAMA 1956, S.18 — Maintenance of wife","CrPC S.125 — Secular maintenance overlay"],
+      },
+      muslim: {
+        name:"Muslim Personal Law (Shariat) Application Act, 1937 + DMMA 1939 + MWD 1986 + MWM 2019",
+        note:"Multiple statutes apply simultaneously. MPLA 1937 is the primary framework. DMMA 1939 provides the wife's right to judicial divorce. MWD 1986 governs post-divorce financial rights. MWM 2019 criminalises triple talaq (void since 19 Sept 2018).",
+        sections:["MPLA 1937, S.2 — Application of Shariat","DMMA 1939, S.2 — Wife's 9 grounds for judicial divorce","MWD 1986, S.3 — Post-divorce financial rights","MWM 2019, S.3 — Triple talaq void and illegal"],
+      },
+      christian: {
+        name:"Indian Divorce Act, 1869",
+        note:"As both parties are Christian, the Indian Divorce Act, 1869 governs matrimonial causes. Relief is available where the petitioner or respondent professes Christianity (IDA 1869, S.2).",
+        sections:["IDA 1869, S.10 — Divorce grounds","IDA 1869, S.10A — Mutual consent divorce","IDA 1869, S.36 — Alimony pendente lite (wife only)","CrPC S.125 — Maintenance"],
+      },
+      parsi: {
+        name:"Parsi Marriage and Divorce Act, 1936",
+        note:"As both parties are Parsi Zoroastrian, PMDA 1936 applies. Suits are tried before special Parsi Matrimonial Courts with Parsi delegates (PMDA 1936, SS.18–20).",
+        sections:["PMDA 1936, S.3 — Conditions for valid marriage","PMDA 1936, S.32 — Divorce (11 grounds)","PMDA 1936, S.39–40 — Alimony"],
+      },
+    };
+    return { ...(byReligion[religion] || byReligion.hindu), interfaith:false };
+  },
+
+  getValidity(religion, partnerReligion) {
+    const interfaith = religion !== partnerReligion;
+    const base = [
+      { condition:"Legal age requirement", detail:"Bridegroom must have completed 21 years; Bride must have completed 18 years at time of marriage. Violation is a criminal offence.", source: interfaith ? "SMA 1954, S.4(c)" : "HMA 1955, S.5(iii) + S.18(a)" },
+      { condition:"No living spouse from prior marriage", detail:"Neither party must have a living spouse from an undissolved prior marriage. Violation renders the marriage void and attracts criminal liability for bigamy under IPC S.494/495.", source: interfaith ? "SMA 1954, S.4(a)" : "HMA 1955, S.5(i) + S.11 + S.17" },
+      { condition:"Free and valid consent", detail:"Both parties must give free and valid consent. Consent obtained by force or fraud as to the nature of the ceremony or material facts renders the marriage voidable.", source: interfaith ? "SMA 1954, S.4(b)" : "HMA 1955, S.12(1)(c)" },
+      { condition:"Sound mental capacity", detail:"Neither party should be incapable of giving valid consent due to unsoundness of mind or a disqualifying mental disorder.", source: interfaith ? "SMA 1954, S.4(b)" : "HMA 1955, S.5(ii)" },
+    ];
+    const extra = {
+      hindu: [{ condition:"Not within prohibited degrees of relationship or sapinda relationship", detail:"Parties must not fall within prohibited degrees (HMA 1955, S.3(g)) or be sapindas (HMA 1955, S.3(f)), unless custom permits.", source:"HMA 1955, S.5(iv) & S.5(v)" }],
+      muslim: [
+        { condition:"Valid Nikah ceremony (Ijab & Qabul)", detail:"Marriage requires valid offer (Ijab) and acceptance (Qabul) in the same sitting, before competent witnesses.", source:"Muslim Personal Law (Shariat) — MPLA 1937, S.2" },
+        { condition:"Mahr (dower) agreed upon or implied", detail:"Mahr is a mandatory right of the wife and is enforceable upon dissolution. It must be specified or implied at or before marriage.", source:"MWD 1986, S.3(1)(c)" },
+      ],
+      christian: [{ condition:"Solemnization by authorised minister or Marriage Registrar", detail:"Marriage must be performed by a licensed minister of religion or Marriage Registrar.", source:"Christian Marriage Act, 1872, S.5" }],
+      parsi: [
+        { condition:"Ashirvad ceremony by Parsi priest with two Parsi witnesses", detail:"Marriage must be solemnized by the Ashirvad ceremony. Formal irregularities (non-registration) do not by themselves invalidate the marriage (PMDA 1936, S.17).", source:"PMDA 1936, S.3(1)(b)" },
+        { condition:"Not within Schedule I prohibited degrees of consanguinity/affinity", source:"PMDA 1936, S.3(1)(a)" },
+      ],
+    };
+    const rel = interfaith ? [] : (extra[religion] || []);
+    return [...base, ...rel];
+  },
+
+  getDivorce(religion, partnerReligion, gender) {
+    const lawKey = religion !== partnerReligion ? "sma" : religion;
+    const grounds = {
+      hindu: {
+        note:"No divorce petition may be presented within one year of marriage, except in cases of exceptional hardship or exceptional depravity of the respondent. (HMA 1955, S.14). Court must endeavour reconciliation in every possible case (HMA 1955, S.23(2)).",
+        both:[
+          { ground:"Adultery", source:"HMA 1955, S.13(1)(i)", detail:"Voluntary sexual intercourse with any person other than the spouse after solemnization." },
+          { ground:"Cruelty", source:"HMA 1955, S.13(1)(ia)", detail:"Physical or mental cruelty making it unsafe or unreasonable for the petitioner to live with the respondent. Definition is judicially developed." },
+          { ground:"Desertion for 2+ continuous years", source:"HMA 1955, S.13(1)(ib)", detail:"Desertion without reasonable cause, without consent, or against the petitioner's wish — including wilful neglect." },
+          { ground:"Conversion to another religion", source:"HMA 1955, S.13(1)(ii)" },
+          { ground:"Incurable unsoundness of mind / disqualifying mental disorder", source:"HMA 1955, S.13(1)(iii)", detail:"Includes schizophrenia and psychopathic disorder." },
+          { ground:"Venereal disease in communicable form", source:"HMA 1955, S.13(1)(v)" },
+          { ground:"Presumption of death (7 years)", source:"HMA 1955, S.13(1)(vii)" },
+          { ground:"Mutual consent (1-year separation)", source:"HMA 1955, S.13B", detail:"Joint petition; motion to court between 6–18 months after petition. Court must be satisfied consent is genuine and not obtained by force or fraud." },
+        ],
+        wifeOnly:[
+          { ground:"Husband guilty of rape, sodomy or bestiality", source:"HMA 1955, S.13(2)(ii)" },
+          { ground:"Child marriage repudiation", source:"HMA 1955, S.13(2)(iv)", detail:"Wife married before 15 years may repudiate between ages 15–18 (whether or not consummated)." },
+          { ground:"Maintenance decree + non-resumption of cohabitation for 1 year", source:"HMA 1955, S.13(2)(iii)" },
+        ],
+      },
+      muslim: {
+        note:"Talaq-e-biddat (instantaneous triple talaq) is VOID and ILLEGAL since 19 September 2018 and constitutes a criminal offence punishable with up to 3 years imprisonment and fine. (MWM 2019, S.3 & S.4). The marriage continues to subsist despite such pronouncement.",
+        both:[
+          { ground:"Mutual dissolution — Mubaraat", source:"MPLA 1937, S.2 + Muslim Personal Law", detail:"Mutual consent dissolution by agreement under Muslim Personal Law." },
+        ],
+        wifeOnly:[
+          { ground:"Husband's whereabouts unknown for 4 years", source:"DMMA 1939, S.2(i)" },
+          { ground:"Failure to maintain wife for 2 years", source:"DMMA 1939, S.2(ii)" },
+          { ground:"Husband sentenced to 7+ years imprisonment", source:"DMMA 1939, S.2(iii)" },
+          { ground:"Failure to perform marital obligations for 3 years", source:"DMMA 1939, S.2(iv)" },
+          { ground:"Impotence at time of marriage (continuing)", source:"DMMA 1939, S.2(v)" },
+          { ground:"Insanity for 2 years or virulent venereal disease", source:"DMMA 1939, S.2(vi)" },
+          { ground:"Cruelty (6 specific sub-grounds)", source:"DMMA 1939, S.2(viii)", detail:"Includes: assault/ill-treatment; infamous life; forced immorality; disposal of her property; obstruction of religious practice; inequitable treatment where husband has multiple wives." },
+          { ground:"Khula (wife-initiated dissolution with return of consideration)", source:"DMMA 1939, S.2(ix) + MPLA 1937, S.2" },
+        ],
+      },
+      christian: {
+        note:"Decrees of dissolution by the High Court are initially decrees nisi — not absolute until at least 6 months have elapsed (IDA 1869, S.16). Remarriage is only lawful after decree absolute and appeal period expired (IDA 1869, S.57).",
+        both:[
+          { ground:"Adultery", source:"IDA 1869, S.10(1)(i)" },
+          { ground:"Conversion to another religion", source:"IDA 1869, S.10(1)(ii)" },
+          { ground:"Incurable unsoundness of mind for 2+ years", source:"IDA 1869, S.10(1)(iii)" },
+          { ground:"Desertion for 2+ years", source:"IDA 1869, S.10(1)(ix)" },
+          { ground:"Cruelty causing reasonable apprehension of harm", source:"IDA 1869, S.10(1)(x)" },
+          { ground:"Wilful refusal to consummate", source:"IDA 1869, S.10(1)(vii)" },
+          { ground:"Presumption of death (7 years)", source:"IDA 1869, S.10(1)(vi)" },
+          { ground:"Mutual consent (2-year separation)", source:"IDA 1869, S.10A" },
+        ],
+        wifeOnly:[{ ground:"Husband guilty of rape, sodomy or bestiality", source:"IDA 1869, S.10(2)" }],
+      },
+      parsi: {
+        note:"Parsi divorce suits are tried before special Parsi Matrimonial Courts with Parsi delegates aiding the presiding judge (PMDA 1936, SS.18–20).",
+        both:[
+          { ground:"Non-consummation due to wilful refusal (within 1 year of marriage)", source:"PMDA 1936, S.32(a)" },
+          { ground:"Adultery, fornication, bigamy, rape or unnatural offence", source:"PMDA 1936, S.32(d)" },
+          { ground:"Cruelty rendering cohabitation improper", source:"PMDA 1936, S.32(dd)" },
+          { ground:"Desertion for 2+ years", source:"PMDA 1936, S.32(g)" },
+          { ground:"Imprisonment for 7+ years (after 1 year served)", source:"PMDA 1936, S.32(f)" },
+          { ground:"Ceased to be Parsi by conversion", source:"PMDA 1936, S.32(j)" },
+          { ground:"Mutual consent (1-year separation, minimum 1 year since marriage)", source:"PMDA 1936, S.32B" },
+        ],
+        wifeOnly:[],
+      },
+      sma: {
+        note:"Marriages solemnized under SMA 1954 are governed by SMA for divorce purposes. Grounds broadly mirror HMA 1955.",
+        both:[
+          { ground:"Adultery", source:"SMA 1954, S.27(1)(a)" },
+          { ground:"Desertion for 2+ years", source:"SMA 1954, S.27(1)(b)" },
+          { ground:"Cruelty", source:"SMA 1954, S.27(1)(d)" },
+          { ground:"Incurable unsoundness of mind or disqualifying mental disorder", source:"SMA 1954, S.27(1)(g)" },
+          { ground:"Venereal disease in communicable form", source:"SMA 1954, S.27(1)(e)" },
+          { ground:"Presumption of death (7 years)", source:"SMA 1954, S.27(1)(h)" },
+          { ground:"Mutual consent (1-year separation)", source:"SMA 1954, S.28" },
+        ],
+        wifeOnly:[{ ground:"Rape, sodomy or bestiality by husband", source:"SMA 1954, S.27(1A)(i)" }],
+      },
+    };
+    const d = grounds[lawKey] || grounds.hindu;
+    return { ...d, gender };
+  },
+
+  getMaintenance(religion, partnerReligion, gender) {
+    const lawKey = religion !== partnerReligion ? "sma" : religion;
+    const data = {
+      hindu: {
+        tracks:[
+          { title:"Personal Law — HAMA 1956", items:[
+            { right:"Wife's maintenance during marriage", source:"HAMA 1956, S.18(1)", detail:"A Hindu wife is entitled to be maintained by her husband during her lifetime." },
+            { right:"Right to live separately with maintenance", source:"HAMA 1956, S.18(2)", detail:"On grounds of: desertion, cruelty, husband having another wife alive, husband keeping a concubine, or husband converting to another religion." },
+            { right:"Minor children's maintenance", source:"HAMA 1956, S.20(2)", detail:"Father or mother bound to maintain legitimate or illegitimate minor children during minority." },
+            { right:"Aged/infirm parents' maintenance", source:"HAMA 1956, S.20(3)", detail:"Hindu bound to maintain aged or infirm parents unable to maintain themselves from their own earnings." },
+          ]},
+          { title:"During Proceedings — HMA 1955", items:[
+            { right:"Maintenance pendente lite (either spouse)", source:"HMA 1955, S.24", detail:"Either spouse with insufficient income may apply. Application disposed within 60 days of service on respondent." },
+            { right:"Permanent alimony (either spouse)", source:"HMA 1955, S.25", detail:"Gross sum or monthly/periodical sum for term not exceeding applicant's life. May be secured by charge on respondent's property." },
+          ]},
+          { title:"Secular Overlay", items:[
+            { right:"Maintenance of wife, children, and parents", source:"CrPC S.125 / BNSS S.144", detail:"Applies to all persons regardless of religion. Magistrate may order monthly maintenance." },
+          ]},
+        ],
+        disqualification: gender === "female" ? "A Hindu wife loses entitlement to separate residence and maintenance if she is unchaste or ceases to be Hindu by conversion to another religion. (HAMA 1956, S.18(3))" : null,
+      },
+      muslim: {
+        tracks:[
+          { title:"During Marriage", items:[
+            { right:"Wife's maintenance (nafaqa)", source:"Muslim Personal Law + CrPC S.125", detail:"Husband is obligated to maintain the wife during the subsistence of the marriage. CrPC S.125 provides a secular floor." },
+          ]},
+          { title:"Post-Divorce — MWD 1986", items:[
+            { right:"Fair provision within iddat period", source:"MWD 1986, S.3(1)(a)", detail:"Former husband must make reasonable and fair provision within iddat (3 menstrual courses / 3 lunar months / until delivery if pregnant)." },
+            { right:"Mahr (dower)", source:"MWD 1986, S.3(1)(c)", detail:"Divorced woman entitled to the full amount of Mahr agreed at or after marriage." },
+            { right:"Children's maintenance for 2 years", source:"MWD 1986, S.3(1)(b)", detail:"Former husband must pay maintenance for children the divorced woman maintains, for 2 years from their respective dates of birth." },
+            { right:"Return of all properties given at/after marriage", source:"MWD 1986, S.3(1)(d)" },
+            { right:"Post-iddat support from relatives or Wakf Board", source:"MWD 1986, S.4", detail:"If unable to maintain herself after iddat, relatives in order of inheritance are liable; State Wakf Board is the last resort." },
+          ]},
+          { title:"Election of CrPC Forum", items:[
+            { right:"Joint election for CrPC S.125 maintenance", source:"MWD 1986, S.5", detail:"Both parties may jointly declare at the first hearing that they prefer to be governed by CrPC S.125–128 instead of MWD 1986." },
+          ]},
+        ],
+        disqualification: null,
+      },
+      christian: {
+        tracks:[
+          { title:"Under IDA 1869", items:[
+            { right:"Alimony pendente lite — wife only", source:"IDA 1869, S.36", detail:"Wife may apply for expenses of proceedings and pendente lite alimony. Disposed within 60 days of service." },
+            { right:"Permanent alimony — where wife obtains decree", source:"IDA 1869, S.37", detail:"Court may order husband to secure a gross sum or annual sum for a term not exceeding wife's life." },
+          ]},
+          { title:"Secular Overlay", items:[
+            { right:"Maintenance of wife, children, parents", source:"CrPC S.125 / BNSS S.144", detail:"Applies regardless of religion." },
+          ]},
+        ],
+        note:"IDA 1869 does not expressly provide for a husband's maintenance pendente lite or permanent alimony — contrast with HMA 1955, S.24–25 and PMDA 1936, S.39–40 which allow either spouse to claim.",
+        disqualification: null,
+      },
+      parsi: {
+        tracks:[
+          { title:"Under PMDA 1936", items:[
+            { right:"Alimony pendente lite (either spouse)", source:"PMDA 1936, S.39", detail:"Either spouse with insufficient income may apply. Weekly or monthly sum awarded during proceedings." },
+            { right:"Permanent alimony (either spouse)", source:"PMDA 1936, S.40", detail:"Gross sum or periodical payments for term not exceeding applicant's life. Secured by charge on movable or immovable property." },
+          ]},
+          { title:"Secular Overlay", items:[
+            { right:"Maintenance of wife, children, parents", source:"CrPC S.125 / BNSS S.144" },
+          ]},
+        ],
+        disqualification: null,
+      },
+      sma: {
+        tracks:[
+          { title:"Under SMA 1954", items:[
+            { right:"Alimony pendente lite (either spouse)", source:"SMA 1954, S.36" },
+            { right:"Permanent alimony (either spouse)", source:"SMA 1954, S.37", detail:"Gross sum or monthly/periodical payments for a term not exceeding the applicant's life." },
+          ]},
+          { title:"Secular Overlay", items:[
+            { right:"Maintenance of wife, children, parents", source:"CrPC S.125 / BNSS S.144" },
+          ]},
+        ],
+        disqualification: null,
+      },
+    };
+    return data[lawKey] || data.hindu;
+  },
+
+  getMarriageOptions(religion, partnerReligion) {
+    const interfaith = religion !== partnerReligion;
+    const options = [];
+    if (interfaith) {
+      options.push({
+        law:"Special Marriage Act, 1954", recommended:true,
+        available:"Any two persons regardless of religion — the primary vehicle for interfaith marriage",
+        procedure:["Give notice to the Marriage Officer of the district where at least one party has resided for 30 days.","Mandatory 30-day notice period during which any person may file objections.","Marriage solemnized before the Marriage Officer in the presence of 3 witnesses.","Marriage Officer issues certificate of marriage."],
+        restrictions:["30-day mandatory waiting period","Marriage Officer may refuse if conditions not satisfied"],
+        note:"If Hindu parties marry under SMA 1954, SMA governs their marriage — HMA 1955 will NOT apply. (HMA 1955, S.29(4))",
+      });
+    } else {
+      const plaw = {
+        hindu: { law:"Hindu Marriage Act, 1955", available:"Both parties Hindu (includes Sikhs, Jains, Buddhists)", procedure:["Solemnize according to customary rites and ceremonies of either party (HMA 1955, S.7(1)).","Where Saptapadi is performed, marriage is complete and binding on the seventh step (HMA 1955, S.7(2)).","Registration is optional in most states (S.8); non-registration does not affect validity."], restrictions:["Both parties must be Hindu","Cannot be used for interfaith marriages"] },
+        muslim: { law:"Muslim Personal Law (Shariat) — Nikah", available:"Both parties Muslim", procedure:["Valid offer (Ijab) and acceptance (Qabul) in the same sitting.","Presence of competent witnesses.","Agreement on Mahr (dower) — specified or implied.","Ceremony conducted by a Qazi or competent person."], restrictions:["Both parties must be Muslim","Prohibited mahram (consanguinity) relationships apply"] },
+        christian: { law:"Christian Marriage Act, 1872", available:"At least one party professing Christianity", procedure:["Marriage solemnized by a licensed Minister of Religion or Marriage Registrar.","Notice given and certificate issued after prescribed period."], restrictions:["At least one party must profess Christianity"] },
+        parsi: { law:"Parsi Marriage and Divorce Act, 1936", available:"Both parties Parsi Zoroastrian", procedure:["Ashirvad ceremony conducted by a Parsi priest.","Presence of two Parsi witnesses other than the priest (PMDA 1936, S.3(1)(b)).","Marriage registered by completing certificate in prescribed form."], restrictions:["Both parties must be Parsi Zoroastrian","Schedule I prohibited degrees of consanguinity apply"] },
+      };
+      if (plaw[religion]) options.push(plaw[religion]);
+      options.push({ law:"Special Marriage Act, 1954", recommended:false, available:"Any two persons — available as an alternative even for same-religion couples", procedure:["30-day notice to Marriage Officer.","Solemnized before Marriage Officer with 3 witnesses.","Certificate issued."], restrictions:["If Hindus use SMA 1954, HMA 1955 will not apply to their marriage."], note:"Available as a civil registration alternative for same-religion couples who prefer it." });
+    }
+    return options;
+  },
+};
+
+// ─────────────────────────────────────────
+//  HELPERS — HTML builders
+// ─────────────────────────────────────────
+function chip(text, color) {
+  color = color || "#C8832A";
+  return `<span class="chip" style="background:${color}18;border:1px solid ${color}50;color:${color};">${text}</span>`;
+}
+
+function noteBox(color, label, content) {
+  color = color || "#C8832A";
+  return `<div class="note-box" style="background:${color}12;border:1px solid ${color}30;border-left:3px solid ${color};">
+    ${label ? `<strong class="note-box-label" style="color:${color};">${label}</strong>` : ""}
+    ${content}
+  </div>`;
+}
+
+function groundRow(g) {
+  return `<div class="ground-row">
+    <div class="row-title">${g.ground}</div>
+    ${g.detail ? `<div class="row-detail">${g.detail}</div>` : ""}
+    <div class="row-source">${g.source}</div>
+  </div>`;
+}
+
+function maintRow(r) {
+  return `<div class="maint-row">
+    <div class="row-title">${r.right}</div>
+    ${r.detail ? `<div class="row-detail">${r.detail}</div>` : ""}
+    <div class="row-source">${r.source}</div>
+  </div>`;
+}
+
+function validRow(v) {
+  return `<div class="valid-row">
+    <div class="row-title">✓ &nbsp;${v.condition}</div>
+    ${v.detail ? `<div class="row-detail">${v.detail}</div>` : ""}
+    <div class="row-source">${v.source}</div>
+  </div>`;
+}
+
+function sectionTitle(icon, title) {
+  return `<div class="section-title"><span>${icon}</span>${title}</div>`;
+}
+
+// ─────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────
+let mods = new Set(["validity","divorce","maintenance"]);
+
+// Toggle module buttons
+document.getElementById("modules-grid").addEventListener("click", function(e) {
+  const btn = e.target.closest(".mod-btn");
+  if (!btn) return;
+  const key = btn.dataset.key;
+  if (mods.has(key)) { mods.delete(key); btn.classList.remove("on"); }
+  else              { mods.add(key);    btn.classList.add("on"); }
+});
+
+// Show/hide marriage law field
+document.getElementById("f-status").addEventListener("change", function() {
+  document.getElementById("marriage-law-group").style.display = this.value === "married" ? "" : "none";
+});
+
+// Submit
+document.getElementById("btn-submit").addEventListener("click", function() {
+  const name           = document.getElementById("f-name").value.trim();
+  const gender         = document.getElementById("f-gender").value;
+  const religion       = document.getElementById("f-religion").value;
+  const partnerReligion= document.getElementById("f-partner-religion").value;
+  const maritalStatus  = document.getElementById("f-status").value;
+  const marriageLaw    = document.getElementById("f-marriage-law").value;
+
+  if (!name || !gender || !religion || !partnerReligion || !maritalStatus) {
+    alert("Please complete all required fields."); return;
+  }
+  if (mods.size === 0) {
+    alert("Please select at least one matter to explore."); return;
+  }
+
+  const result = {
+    form: { name, gender, religion, partnerReligion, maritalStatus, marriageLaw },
+    law: LEGAL_DB.getApplicableLaw(religion, partnerReligion, marriageLaw),
+    validity: mods.has("validity") ? LEGAL_DB.getValidity(religion, partnerReligion) : null,
+    divorce: mods.has("divorce") && maritalStatus === "married" ? LEGAL_DB.getDivorce(religion, partnerReligion, gender) : null,
+    divorceUnmarried: mods.has("divorce") && maritalStatus === "unmarried",
+    maintenance: mods.has("maintenance") ? LEGAL_DB.getMaintenance(religion, partnerReligion, gender) : null,
+    options: mods.has("options") ? LEGAL_DB.getMarriageOptions(religion, partnerReligion) : null,
+  };
+
+  renderResults(result);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// ─────────────────────────────────────────
+//  RENDER RESULTS
+// ─────────────────────────────────────────
+function renderResults(result) {
+  const f = result.form;
+  let html = `<div style="animation:fadeUp .55s ease both;">`;
+
+  // ── Result header / applicable law ──
+  const subLabel = f.maritalStatus + " · " + f.religion + (f.religion !== f.partnerReligion ? ` × ${f.partnerReligion}` : "");
+  html += `<div class="card">
+    <div class="inset-border"></div>
+    <div class="result-meta">
+      <span class="badge">Legal Guidance</span>
+      <span class="result-name">${f.name}</span>
+      <span class="result-sub">${subLabel}</span>
+    </div>
+    <div class="ornament">⸻ ✿ ⸻</div>
+    ${sectionTitle("⚖","Applicable Law")}
+    <div class="law-box">
+      <div class="law-name">${result.law.name}</div>
+      <p class="law-note">${result.law.note}</p>
+      ${result.law.sections && result.law.sections.length ? `<div class="key-prov-label">Key Provisions</div><div>${result.law.sections.map(s => chip(s)).join("")}</div>` : ""}
+    </div>
+    ${result.law.interfaith ? noteBox("#C04E5A","⚠ Interfaith Marriage — Critical Flag",`Personal law statutes (HMA 1955, IDA 1869, PMDA 1936) cannot govern an interfaith marriage. The <strong>Special Marriage Act, 1954</strong> is the appropriate vehicle. If the marriage was solemnized under a personal law after conversion of one party, the applicable law may differ — consult a qualified advocate to determine the governing statute.`) : ""}
+  </div>`;
+
+  // ── Validity ──
+  if (result.validity) {
+    html += `<div class="card">
+      <div class="inset-border"></div>
+      ${sectionTitle("💍","Marriage Validity Conditions")}
+      ${result.validity.map(validRow).join("")}
+    </div>`;
+  }
+
+  // ── Divorce (married) ──
+  if (result.divorce) {
+    const d = result.divorce;
+    html += `<div class="card">
+      <div class="inset-border"></div>
+      ${sectionTitle("⚖","Divorce Grounds")}
+      ${d.note ? noteBox("#C8832A","Preliminary Note", d.note) : ""}
+      <div class="sub-label">Grounds available to both parties</div>
+      ${d.both.map(groundRow).join("")}`;
+
+    if (d.wifeOnly && d.wifeOnly.length > 0) {
+      const isWife = d.gender === "female";
+      html += `<div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:${isWife ? "#C04E5A" : "#9A7230"};margin:14px 0 8px;">
+        Additional grounds — wife only ${!isWife ? `<span style="font-size:10px;font-style:normal;font-family:'Lora',serif">(not applicable to you as petitioner)</span>` : ""}
+      </div>`;
+      if (isWife) {
+        html += d.wifeOnly.map(groundRow).join("");
+      } else {
+        html += `<div style="font-size:12px;color:#9A7230;font-style:italic;">
+          ${d.wifeOnly.map(g => `<span style="display:block;margin-bottom:3px;">• ${g.ground} — <em style="color:#C8832A">${g.source}</em></span>`).join("")}
+        </div>`;
+      }
+    }
+    html += `</div>`;
+  }
+
+  // ── Divorce (unmarried) ──
+  if (result.divorceUnmarried) {
+    const d2 = LEGAL_DB.getDivorce(f.religion, f.partnerReligion, f.gender);
+    html += `<div class="card">
+      <div class="inset-border"></div>
+      ${sectionTitle("⚖","Divorce Grounds — Exploratory")}
+      ${noteBox("#C8832A","Note","You are currently unmarried. The divorce grounds below reflect the framework that would apply under the applicable law if you were to marry. This is provided for informational/exploratory purposes only.")}
+      ${d2.note ? noteBox("#C8832A","Preliminary Note", d2.note) : ""}
+      <div class="sub-label">Grounds for either party</div>
+      ${d2.both.map(groundRow).join("")}
+    </div>`;
+  }
+
+  // ── Maintenance ──
+  if (result.maintenance) {
+    const m = result.maintenance;
+    html += `<div class="card">
+      <div class="inset-border"></div>
+      ${sectionTitle("🪙","Maintenance Rights")}
+      ${m.tracks.map(track => `
+        <div style="margin-bottom:16px;">
+          <div class="track-title">${track.title}</div>
+          ${track.items.map(maintRow).join("")}
+        </div>`).join("")}
+      ${m.note ? `<div style="font-size:12px;color:#9A7230;font-style:italic;margin-top:4px;">${m.note}</div>` : ""}
+      ${m.disqualification ? noteBox("#C04E5A","Disqualification", m.disqualification) : ""}
+    </div>`;
+  }
+
+  // ── Marriage Options ──
+  if (result.options) {
+    html += `<div class="card">
+      <div class="inset-border"></div>
+      ${sectionTitle("🌿","Available Marriage Options")}
+      ${result.options.map(opt => `
+        <div class="option-card" style="border:${opt.recommended ? "1px solid rgba(200,131,42,.5)" : "1px solid rgba(212,168,67,.22)"};">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+            <span style="font-family:'Cinzel',serif;font-size:13px;font-weight:600;color:#2E1A0A;">${opt.law}</span>
+            ${opt.recommended ? chip("Recommended","#7ABC6A") : ""}
+          </div>
+          ${opt.available ? `<div style="font-size:12px;color:#7A5C1E;margin-bottom:7px;"><strong>Available to:</strong> ${opt.available}</div>` : ""}
+          <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#9A7230;margin-bottom:5px;">Procedure</div>
+          <ol>${opt.procedure.map(s => `<li>${s}</li>`).join("")}</ol>
+          ${opt.restrictions ? `<div style="font-size:12px;color:#9A7230;"><strong>Restrictions:</strong> ${opt.restrictions.join(" · ")}</div>` : ""}
+          ${opt.note ? `<div style="font-size:12px;color:#C04E5A;margin-top:6px;font-style:italic;">${opt.note}</div>` : ""}
+        </div>`).join("")}
+    </div>`;
+  }
+
+  // ── Footer ──
+  html += `<div class="footer-disc">
+    <strong>⚖ Legal Information Only.</strong> This output is derived from Indian personal law statutes and is for general informational purposes only. It does not constitute legal advice. Individual circumstances, state amendments, and judicial interpretation may materially alter applicable rights and remedies. Always consult a qualified advocate before taking any legal action.
+  </div>
+  <div style="text-align:center;">
+    <button class="btn-reset" id="btn-reset">✦ Begin a New Enquiry</button>
+  </div>`;
+
+  html += `</div>`;
+
+  const resultsEl = document.getElementById("results-section");
+  resultsEl.innerHTML = html;
+  resultsEl.classList.remove("hidden");
+  document.getElementById("form-section").classList.add("hidden");
+
+  document.getElementById("btn-reset").addEventListener("click", function() {
+    resultsEl.classList.add("hidden");
+    resultsEl.innerHTML = "";
+    document.getElementById("form-section").classList.remove("hidden");
+    document.getElementById("f-name").value = "";
+    document.getElementById("f-gender").value = "";
+    document.getElementById("f-religion").value = "";
+    document.getElementById("f-partner-religion").value = "";
+    document.getElementById("f-status").value = "";
+    document.getElementById("f-marriage-law").value = "";
+    document.getElementById("marriage-law-group").style.display = "none";
+    mods = new Set(["validity","divorce","maintenance"]);
+    document.querySelectorAll(".mod-btn").forEach(btn => {
+      if (mods.has(btn.dataset.key)) btn.classList.add("on");
+      else btn.classList.remove("on");
+    });
+  });
+}
+</script>
+</body>
+</html>
